@@ -1,4 +1,4 @@
-<p align="left">Product design · UX/UI · Full-stack background</p>
+![Sofia Kuzina — Product designer](assets/profile-cover.svg)
 
 # София Кузина
 
