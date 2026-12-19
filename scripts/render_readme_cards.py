@@ -35,12 +35,12 @@ BLOG_READERS = "27.5K"
 
 # ---- brand tokens -----------------------------------------------------------
 PAPER = "#ffffff"
-PAPER_DEEP = "#eeecea"
-INK = "#292626"
-INK_SOFT = "#4b4541"
-MUTED = "#79716b"
-RULE = "#e1ddda"
-TECH = "#b96c36"
+PAPER_DEEP = "#eef0f2"
+INK = "#24292f"
+INK_SOFT = "#424a53"
+MUTED = "#69717b"
+RULE = "#d8dee4"
+TECH = "#f56b38"
 STUDIO = "#79716b"
 LEARN = "#9b8b80"
 W = 880  # full card width, GitHub's README column at 100%
@@ -342,7 +342,7 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = [PAPER_DEEP, "#f3dfce", "#e9bd94", "#d99a60", TECH, "#824821"]
+BLUE = [PAPER_DEEP, "#ffe5d6", "#ffbd99", "#ff955f", TECH, "#e84d36"]
 
 
 def level_for(c):
