@@ -29,6 +29,9 @@ for f in (source/'sessions').rglob('*.jsonl'):
         for key in totals: totals[key] += latest.get(key,0)
 data = dict(**totals, sessions=sessions, updated_at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), scope='Local Codex history on this computer')
 today = datetime.datetime.now(datetime.timezone.utc).date()
-data['days'] = [{'date': (today-datetime.timedelta(days=i)).isoformat(), 'count': daily.get((today-datetime.timedelta(days=i)).isoformat(), 0)} for i in range(364,-1,-1)]
+start = datetime.date(today.year, 1, 1)
+end = datetime.date(today.year + 1, 1, 1)
+data['year'] = today.year
+data['days'] = [{'date': (start+datetime.timedelta(days=i)).isoformat(), 'count': daily.get((start+datetime.timedelta(days=i)).isoformat(), 0), 'future': start+datetime.timedelta(days=i) > today} for i in range((end-start).days)]
 (root/'data/codex-usage.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 print('Exported aggregate counters from',sessions,'sessions')
