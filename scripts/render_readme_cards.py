@@ -179,8 +179,8 @@ def hero():
   <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{TECH}"/>
   <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">PRODUCT DESIGNER</text>
 </g>
-<text class="r" {d(0.15)} x="44" y="190" font-family="{SERIF}" font-size="116" letter-spacing="-2.5" fill="{INK}">Sofia</text>
-<text class="r" {d(0.3)} x="44" y="290" font-family="{SERIF}" font-style="italic" font-size="116" letter-spacing="-2.5" fill="url(#shine)">Kuzina</text>
+<text class="r" {d(0.15)} x="44" y="190" font-family="{SANS}" font-weight="600" font-size="96" letter-spacing="-2.5" fill="{INK}">Sofia</text>
+<text class="r" {d(0.3)} x="44" y="290" font-family="{SANS}" font-weight="600" font-size="96" letter-spacing="-2.5" fill="url(#shine)">Kuzina</text>
 <g class="r" {d(0.55)}>
   {text_lines(48, 338, ["I design interfaces and understand", "how they work in code."], 27, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
 </g>
@@ -188,9 +188,7 @@ def hero():
   <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">behance.net/meliora</text>
   <text class="nu" x="186" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
 </g>
-<g transform="translate(520 46) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-  {''.join(portrait)}
-</g>
+<g class="r" {d(.4)} transform="translate(488 10) scale(.43)"><g fill="none" stroke="#1f2328" stroke-width="30" stroke-linejoin="round"><path d="M 348 232 H 320 Q 274 232 274 282 V 366 Q 274 421 220 438 Q 274 455 274 510 V 594 Q 274 644 320 644 H 348"/><path d="M 348 232 H 320 Q 274 232 274 282 V 366 Q 274 421 220 438 Q 274 455 274 510 V 594 Q 274 644 320 644 H 348" transform="translate(900 0) scale(-1 1)"/></g><path fill="#0969da" d="M 450 330 C 462 408 480 426 558 438 C 480 450 462 468 450 546 C 438 468 420 450 342 438 C 420 426 438 408 450 330 Z"/></g>
 """
     write("hero.svg", svg(W, h, body, ["serif", "serif-i", "sans", "mono"],
                           "Sofia Kuzina. Product designer. I design interfaces and understand how they work in code."))
