@@ -347,7 +347,7 @@ BLUE = [PAPER_DEEP, "#243b5a", "#305a86", "#4383b8", TECH, "#9bc7ff"]
 
 
 def level_for(c):
-    return 0 if c == 0 else 1 if c <= 5 else 2 if c <= 15 else 3 if c <= 30 else 4 if c <= 50 else 5
+    return 0 if c == 0 else 1 if c <= 100_000 else 2 if c <= 1_000_000 else 3 if c <= 5_000_000 else 4 if c <= 20_000_000 else 5
 
 
 def heatmap(data):
@@ -368,7 +368,7 @@ def heatmap(data):
         cells.append(
             f'<rect class="p" style="animation-delay:{delay:.2f}s" x="{gx + col * step}" y="{gy + row * step}" '
             f'width="{cell}" height="{cell}" rx="3" fill="{BLUE[level_for(c)]}">'
-            f'<title>{day["date"]}: {c} contribution{"s" if c != 1 else ""}</title></rect>'
+            f'<title>{day["date"]}: {c:,} Codex tokens (UTC)</title></rect>'
         )
     ncols = (len(days) + lead + 6) // 7
     right = gx + ncols * step - 3
@@ -385,7 +385,7 @@ def heatmap(data):
     body = f"""
 <rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
 <text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="{TECH}">in blue</tspan></text>
-<text class="f" {d(0.8)} x="{right}" y="60" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">REFRESHED DAILY</text>
+<text class="f" {d(0.8)} x="{right}" y="60" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">CODEX TOKENS / DAILY</text>
 {''.join(cells)}
 <g class="f" {d(2.4)}>{labels}
 <text x="{legend_x - 8}" y="{gy + 7 * step + 16}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}">less</text>
@@ -393,7 +393,7 @@ def heatmap(data):
 <text x="{legend_x + len(BLUE) * 14 + 2}" y="{gy + 7 * step + 16}" font-family="{MONO}" font-size="11" fill="{MUTED}">more</text></g>
 """
     write("heatmap.svg", svg(W, h, body, ["serif", "serif-i", "mono"],
-                             f'Contribution graph: {data["total_contributions"]:,} contributions in the last year'))
+                             'Daily Codex token usage from local history; darker squares mean less usage; dates in UTC'))
 
 
 def repo_stars():
@@ -426,5 +426,4 @@ if __name__ == "__main__":
     data = json.load(open(DATA))
     hero()
     activity(data)
-    codex_usage()
-    heatmap(data)
+    heatmap(json.load(open(os.path.join(ROOT, "data", "codex-usage.json"))))
