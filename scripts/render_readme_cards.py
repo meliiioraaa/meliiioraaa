@@ -35,14 +35,14 @@ BLOG_READERS = "27.5K"
 
 # ---- brand tokens -----------------------------------------------------------
 PAPER = "#ffffff"
-PAPER_DEEP = "#ebedf0"
-INK = "#1f2328"
-INK_SOFT = "#3d444d"
-MUTED = "#59636e"
-RULE = "#d1d9e0"
-TECH = "#0969da"
-STUDIO = "#59636e"
-LEARN = "#818b98"
+PAPER_DEEP = "#eeecea"
+INK = "#292626"
+INK_SOFT = "#4b4541"
+MUTED = "#79716b"
+RULE = "#e1ddda"
+TECH = "#b96c36"
+STUDIO = "#79716b"
+LEARN = "#9b8b80"
 W = 880  # full card width, GitHub's README column at 100%
 
 SERIF = "'Instrument Serif', Georgia, serif"
@@ -188,7 +188,8 @@ def hero():
   <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">behance.net/meliora</text>
   <text class="nu" x="186" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
 </g>
-<g class="r" {d(.4)} transform="translate(488 10) scale(.43)"><g fill="none" stroke="#1f2328" stroke-width="30" stroke-linejoin="round"><path d="M 348 232 H 320 Q 274 232 274 282 V 366 Q 274 421 220 438 Q 274 455 274 510 V 594 Q 274 644 320 644 H 348"/><path d="M 348 232 H 320 Q 274 232 274 282 V 366 Q 274 421 220 438 Q 274 455 274 510 V 594 Q 274 644 320 644 H 348" transform="translate(900 0) scale(-1 1)"/></g><path fill="#0969da" d="M 450 330 C 462 408 480 426 558 438 C 480 450 462 468 450 546 C 438 468 420 450 342 438 C 420 426 438 408 450 330 Z"/></g>
+<image class="r" {d(.4)} x="486" y="32" width="365" height="365" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{base64.b64encode(open(os.path.join(ROOT, 'assets', 'sofia-mei-mei.png'), 'rb').read()).decode()}"/>
+
 """
     write("hero.svg", svg(W, h, body, ["serif", "serif-i", "sans", "mono"],
                           "Sofia Kuzina. Product designer. I design interfaces and understand how they work in code."))
@@ -263,7 +264,7 @@ def activity(data):
         is_best = m is best
         bh = max(4, round(m["total"] / top * maxh))
         x = x0 + i * (bw + gap)
-        fill = TECH if is_best else ("#d1d9e0" if partial else INK)
+        fill = TECH if is_best else ("#e1ddda" if partial else INK)
         label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
         bars.append(
             f'<rect class="g" style="animation-delay:{2.2 + i * 0.07:.2f}s" x="{x:.1f}" y="{base - bh}" '
@@ -282,7 +283,7 @@ def activity(data):
     total_days = len(data["days"])
     stats = [
         (f'{cs} <tspan font-style="italic">days</tspan>', streak_note),
-        (f'{data["active_days"]}<tspan fill="#59636e"> / {total_days}</tspan>', "days with a commit"),
+        (f'{data["active_days"]}<tspan fill="#79716b"> / {total_days}</tspan>', "days with a commit"),
         (f'{data["best_day"]["count"]}', "on the busiest day"),
     ]
     side = []
@@ -341,7 +342,7 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = [PAPER_DEEP, "#dbeafe", "#9ec5ff", "#54aeff", TECH, "#054da5"]
+BLUE = [PAPER_DEEP, "#f3dfce", "#e9bd94", "#d99a60", TECH, "#824821"]
 
 
 def level_for(c):
@@ -382,7 +383,7 @@ def heatmap(data):
     h = gy + 7 * step + 44
     body = f"""
 <rect width="{W}" height="{h}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
-<text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="{TECH}">in blue</tspan></text>
+<text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="{TECH}">with Codex</tspan></text>
 <text class="f" {d(0.8)} x="{right}" y="60" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">CODEX TOKENS / {data['year']}</text>
 {''.join(cells)}
 <g class="f" {d(2.4)}>{labels}
