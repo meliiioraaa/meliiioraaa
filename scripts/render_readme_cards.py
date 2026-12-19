@@ -34,15 +34,15 @@ REEL_VIEWS = "12.7M"
 BLOG_READERS = "27.5K"
 
 # ---- brand tokens -----------------------------------------------------------
-PAPER = "#f6f1eb"
-PAPER_DEEP = "#e9dfd9"
-INK = "#302830"
-INK_SOFT = "#574953"
-MUTED = "#897582"
-RULE = "#e1d5d9"
-TECH = "#8b4e76"
-STUDIO = "#b77b86"
-LEARN = "#cfa788"
+PAPER = "#111827"
+PAPER_DEEP = "#1e293b"
+INK = "#edf3ff"
+INK_SOFT = "#c0cde0"
+MUTED = "#8296b3"
+RULE = "#28364d"
+TECH = "#6aa8ff"
+STUDIO = "#89a8de"
+LEARN = "#a2c6ff"
 W = 880  # full card width, GitHub's README column at 100%
 
 SERIF = "'Instrument Serif', Georgia, serif"
@@ -265,7 +265,7 @@ def activity(data):
         is_best = m is best
         bh = max(4, round(m["total"] / top * maxh))
         x = x0 + i * (bw + gap)
-        fill = TECH if is_best else ("#cdbfc5" if partial else INK)
+        fill = TECH if is_best else ("#3b4e6b" if partial else INK)
         label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
         bars.append(
             f'<rect class="g" style="animation-delay:{2.2 + i * 0.07:.2f}s" x="{x:.1f}" y="{base - bh}" '
@@ -284,7 +284,7 @@ def activity(data):
     total_days = len(data["days"])
     stats = [
         (f'{cs} <tspan font-style="italic">days</tspan>', streak_note),
-        (f'{data["active_days"]}<tspan fill="#aa949f"> / {total_days}</tspan>', "days with a commit"),
+        (f'{data["active_days"]}<tspan fill="#8296b3"> / {total_days}</tspan>', "days with a commit"),
         (f'{data["best_day"]["count"]}', "on the busiest day"),
     ]
     side = []
@@ -343,7 +343,7 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = [PAPER_DEEP, "#e5d1df", "#d0aec7", "#b382a5", TECH, "#623753"]
+BLUE = [PAPER_DEEP, "#243b5a", "#305a86", "#4383b8", TECH, "#9bc7ff"]
 
 
 def level_for(c):
@@ -410,13 +410,21 @@ def repo_stars():
     return stars
 
 
+def codex_usage():
+    usage = json.load(open(os.path.join(ROOT, "data", "codex-usage.json")))
+    body = f'<rect width="{W}" height="280" rx="14" fill="{PAPER}"/>'
+    body += f'<text x="38" y="48" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">CODEX / TOKEN USAGE</text>'
+    body += f'<text class="r" {d(.2)} x="36" y="119" font-family="{SERIF}" font-size="56" fill="{TECH}">{usage["total_tokens"]:,} <tspan font-style="italic">tokens</tspan></text>'
+    for i, (key, label) in enumerate([("input_tokens", "INPUT"), ("output_tokens", "OUTPUT"), ("cached_input_tokens", "CACHED INPUT")]):
+        x = 40 + i * 280
+        body += f'<g class="r" {d(.4+i*.12)}><text x="{x}" y="168" font-family="{MONO}" font-size="11" fill="{MUTED}">{label}</text><text x="{x}" y="205" font-family="{SERIF}" font-size="32" fill="{INK}">{usage[key]:,}</text></g>'
+    body += f'<text x="40" y="251" font-family="{MONO}" font-size="11" fill="{MUTED}">LOCAL HISTORY / {usage["sessions"]} SESSIONS / UPDATED {usage["updated_at"]}</text>'
+    write("codex-usage.svg", svg(W, 280, body, ["serif", "serif-i", "mono"], "Codex token usage from local session history"))
+
+
 if __name__ == "__main__":
     data = json.load(open(DATA))
     hero()
     activity(data)
-    stars = {}
-    for i, (name, desc, lang, color) in enumerate(REPOS):
-        repo_card(i, name, desc, lang, color, stars.get(name) if name != "india-protest-map" else 0)
-    section_title("Find me", "online", "dark")
-    section_title("Find me", "online", "light")
+    codex_usage()
     heatmap(data)
