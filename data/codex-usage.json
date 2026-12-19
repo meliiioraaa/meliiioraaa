@@ -1,11 +1,12 @@
 {
-  "input_tokens": 55606673,
-  "cached_input_tokens": 54375389,
-  "output_tokens": 96086,
-  "total_tokens": 55702759,
+  "input_tokens": 63871643,
+  "cached_input_tokens": 62557052,
+  "output_tokens": 117602,
+  "total_tokens": 2029710949,
   "sessions": 11,
-  "updated_at": "2026-12-19 12:38 UTC",
-  "scope": "Local Codex history on this computer",
+  "updated_at": "2026-12-19 12:48 UTC",
+  "scope": "Saved portfolio history and local Codex sessions",
+  "timeZone": "Europe/Istanbul",
   "year": 2026,
   "days": [
     {
@@ -375,37 +376,37 @@
     },
     {
       "date": "2026-03-15",
-      "count": 0,
+      "count": 24667743,
       "future": false
     },
     {
       "date": "2026-03-16",
-      "count": 0,
+      "count": 14946883,
       "future": false
     },
     {
       "date": "2026-03-17",
-      "count": 0,
+      "count": 34569996,
       "future": false
     },
     {
       "date": "2026-03-18",
-      "count": 0,
+      "count": 31276069,
       "future": false
     },
     {
       "date": "2026-03-19",
-      "count": 0,
+      "count": 9944629,
       "future": false
     },
     {
       "date": "2026-03-20",
-      "count": 0,
+      "count": 39967635,
       "future": false
     },
     {
       "date": "2026-03-21",
-      "count": 0,
+      "count": 11878008,
       "future": false
     },
     {
@@ -415,22 +416,22 @@
     },
     {
       "date": "2026-03-23",
-      "count": 0,
+      "count": 4191367,
       "future": false
     },
     {
       "date": "2026-03-24",
-      "count": 0,
+      "count": 11781074,
       "future": false
     },
     {
       "date": "2026-03-25",
-      "count": 0,
+      "count": 27845408,
       "future": false
     },
     {
       "date": "2026-03-26",
-      "count": 0,
+      "count": 6940857,
       "future": false
     },
     {
@@ -480,27 +481,27 @@
     },
     {
       "date": "2026-04-05",
-      "count": 0,
+      "count": 17562708,
       "future": false
     },
     {
       "date": "2026-04-06",
-      "count": 0,
+      "count": 8128467,
       "future": false
     },
     {
       "date": "2026-04-07",
-      "count": 0,
+      "count": 134906,
       "future": false
     },
     {
       "date": "2026-04-08",
-      "count": 0,
+      "count": 43392490,
       "future": false
     },
     {
       "date": "2026-04-09",
-      "count": 0,
+      "count": 71719637,
       "future": false
     },
     {
@@ -510,12 +511,12 @@
     },
     {
       "date": "2026-04-11",
-      "count": 0,
+      "count": 4152921,
       "future": false
     },
     {
       "date": "2026-04-12",
-      "count": 0,
+      "count": 1453939,
       "future": false
     },
     {
@@ -530,12 +531,12 @@
     },
     {
       "date": "2026-04-15",
-      "count": 0,
+      "count": 12425013,
       "future": false
     },
     {
       "date": "2026-04-16",
-      "count": 0,
+      "count": 30230461,
       "future": false
     },
     {
@@ -545,52 +546,52 @@
     },
     {
       "date": "2026-04-18",
-      "count": 0,
+      "count": 16474995,
       "future": false
     },
     {
       "date": "2026-04-19",
-      "count": 0,
+      "count": 15616143,
       "future": false
     },
     {
       "date": "2026-04-20",
-      "count": 0,
+      "count": 24370049,
       "future": false
     },
     {
       "date": "2026-04-21",
-      "count": 0,
+      "count": 2365330,
       "future": false
     },
     {
       "date": "2026-04-22",
-      "count": 0,
+      "count": 33246320,
       "future": false
     },
     {
       "date": "2026-04-23",
-      "count": 0,
+      "count": 31352331,
       "future": false
     },
     {
       "date": "2026-04-24",
-      "count": 0,
+      "count": 1129551,
       "future": false
     },
     {
       "date": "2026-04-25",
-      "count": 0,
+      "count": 9817064,
       "future": false
     },
     {
       "date": "2026-04-26",
-      "count": 0,
+      "count": 1248138,
       "future": false
     },
     {
       "date": "2026-04-27",
-      "count": 0,
+      "count": 6111138,
       "future": false
     },
     {
@@ -600,12 +601,12 @@
     },
     {
       "date": "2026-04-29",
-      "count": 0,
+      "count": 863025,
       "future": false
     },
     {
       "date": "2026-04-30",
-      "count": 0,
+      "count": 1704245,
       "future": false
     },
     {
@@ -615,7 +616,7 @@
     },
     {
       "date": "2026-05-02",
-      "count": 0,
+      "count": 28496948,
       "future": false
     },
     {
@@ -630,17 +631,17 @@
     },
     {
       "date": "2026-05-05",
-      "count": 0,
+      "count": 31889345,
       "future": false
     },
     {
       "date": "2026-05-06",
-      "count": 0,
+      "count": 9323497,
       "future": false
     },
     {
       "date": "2026-05-07",
-      "count": 0,
+      "count": 54213558,
       "future": false
     },
     {
@@ -655,7 +656,7 @@
     },
     {
       "date": "2026-05-10",
-      "count": 0,
+      "count": 238384,
       "future": false
     },
     {
@@ -705,7 +706,7 @@
     },
     {
       "date": "2026-05-20",
-      "count": 0,
+      "count": 26165877,
       "future": false
     },
     {
@@ -725,7 +726,7 @@
     },
     {
       "date": "2026-05-24",
-      "count": 0,
+      "count": 806944,
       "future": false
     },
     {
@@ -745,7 +746,7 @@
     },
     {
       "date": "2026-05-28",
-      "count": 0,
+      "count": 4438883,
       "future": false
     },
     {
@@ -755,7 +756,7 @@
     },
     {
       "date": "2026-05-30",
-      "count": 0,
+      "count": 1578455,
       "future": false
     },
     {
@@ -840,7 +841,7 @@
     },
     {
       "date": "2026-06-16",
-      "count": 0,
+      "count": 1809309,
       "future": false
     },
     {
@@ -865,7 +866,7 @@
     },
     {
       "date": "2026-06-21",
-      "count": 0,
+      "count": 27222154,
       "future": false
     },
     {
@@ -875,12 +876,12 @@
     },
     {
       "date": "2026-06-23",
-      "count": 0,
+      "count": 3466914,
       "future": false
     },
     {
       "date": "2026-06-24",
-      "count": 0,
+      "count": 12693700,
       "future": false
     },
     {
@@ -905,42 +906,42 @@
     },
     {
       "date": "2026-06-29",
-      "count": 0,
+      "count": 18520051,
       "future": false
     },
     {
       "date": "2026-06-30",
-      "count": 0,
+      "count": 5289159,
       "future": false
     },
     {
       "date": "2026-07-01",
-      "count": 0,
+      "count": 4202160,
       "future": false
     },
     {
       "date": "2026-07-02",
-      "count": 0,
+      "count": 41953775,
       "future": false
     },
     {
       "date": "2026-07-03",
-      "count": 0,
+      "count": 3832489,
       "future": false
     },
     {
       "date": "2026-07-04",
-      "count": 0,
+      "count": 1333497,
       "future": false
     },
     {
       "date": "2026-07-05",
-      "count": 0,
+      "count": 17862354,
       "future": false
     },
     {
       "date": "2026-07-06",
-      "count": 0,
+      "count": 127697,
       "future": false
     },
     {
@@ -960,7 +961,7 @@
     },
     {
       "date": "2026-07-10",
-      "count": 0,
+      "count": 8807107,
       "future": false
     },
     {
@@ -975,7 +976,7 @@
     },
     {
       "date": "2026-07-13",
-      "count": 0,
+      "count": 13837435,
       "future": false
     },
     {
@@ -985,17 +986,17 @@
     },
     {
       "date": "2026-07-15",
-      "count": 0,
+      "count": 18128281,
       "future": false
     },
     {
       "date": "2026-07-16",
-      "count": 0,
+      "count": 11366656,
       "future": false
     },
     {
       "date": "2026-07-17",
-      "count": 0,
+      "count": 24067414,
       "future": false
     },
     {
@@ -1025,7 +1026,7 @@
     },
     {
       "date": "2026-07-23",
-      "count": 0,
+      "count": 11327990,
       "future": false
     },
     {
@@ -1065,27 +1066,27 @@
     },
     {
       "date": "2026-07-31",
-      "count": 0,
+      "count": 1186070,
       "future": false
     },
     {
       "date": "2026-08-01",
-      "count": 0,
+      "count": 16167152,
       "future": false
     },
     {
       "date": "2026-08-02",
-      "count": 0,
+      "count": 5373811,
       "future": false
     },
     {
       "date": "2026-08-03",
-      "count": 0,
+      "count": 10915134,
       "future": false
     },
     {
       "date": "2026-08-04",
-      "count": 0,
+      "count": 20705382,
       "future": false
     },
     {
@@ -1095,7 +1096,7 @@
     },
     {
       "date": "2026-08-06",
-      "count": 0,
+      "count": 56834,
       "future": false
     },
     {
@@ -1105,17 +1106,17 @@
     },
     {
       "date": "2026-08-08",
-      "count": 0,
+      "count": 4507657,
       "future": false
     },
     {
       "date": "2026-08-09",
-      "count": 0,
+      "count": 21612459,
       "future": false
     },
     {
       "date": "2026-08-10",
-      "count": 0,
+      "count": 3803027,
       "future": false
     },
     {
@@ -1155,7 +1156,7 @@
     },
     {
       "date": "2026-08-18",
-      "count": 0,
+      "count": 13405387,
       "future": false
     },
     {
@@ -1170,12 +1171,12 @@
     },
     {
       "date": "2026-08-21",
-      "count": 0,
+      "count": 18404399,
       "future": false
     },
     {
       "date": "2026-08-22",
-      "count": 0,
+      "count": 34640932,
       "future": false
     },
     {
@@ -1185,7 +1186,7 @@
     },
     {
       "date": "2026-08-24",
-      "count": 0,
+      "count": 640548,
       "future": false
     },
     {
@@ -1210,12 +1211,12 @@
     },
     {
       "date": "2026-08-29",
-      "count": 0,
+      "count": 30849838,
       "future": false
     },
     {
       "date": "2026-08-30",
-      "count": 0,
+      "count": 277532,
       "future": false
     },
     {
@@ -1230,12 +1231,12 @@
     },
     {
       "date": "2026-09-02",
-      "count": 0,
+      "count": 1050112,
       "future": false
     },
     {
       "date": "2026-09-03",
-      "count": 0,
+      "count": 4203667,
       "future": false
     },
     {
@@ -1250,7 +1251,7 @@
     },
     {
       "date": "2026-09-06",
-      "count": 0,
+      "count": 381903,
       "future": false
     },
     {
@@ -1285,12 +1286,12 @@
     },
     {
       "date": "2026-09-13",
-      "count": 0,
+      "count": 3421550,
       "future": false
     },
     {
       "date": "2026-09-14",
-      "count": 0,
+      "count": 2214454,
       "future": false
     },
     {
@@ -1305,7 +1306,7 @@
     },
     {
       "date": "2026-09-17",
-      "count": 0,
+      "count": 1664707,
       "future": false
     },
     {
@@ -1370,7 +1371,7 @@
     },
     {
       "date": "2026-09-30",
-      "count": 0,
+      "count": 830680,
       "future": false
     },
     {
@@ -1380,7 +1381,7 @@
     },
     {
       "date": "2026-10-02",
-      "count": 0,
+      "count": 1156258,
       "future": false
     },
     {
@@ -1450,7 +1451,7 @@
     },
     {
       "date": "2026-10-16",
-      "count": 0,
+      "count": 17632815,
       "future": false
     },
     {
@@ -1480,17 +1481,17 @@
     },
     {
       "date": "2026-10-22",
-      "count": 0,
+      "count": 19695257,
       "future": false
     },
     {
       "date": "2026-10-23",
-      "count": 0,
+      "count": 5553702,
       "future": false
     },
     {
       "date": "2026-10-24",
-      "count": 0,
+      "count": 1761014,
       "future": false
     },
     {
@@ -1555,32 +1556,32 @@
     },
     {
       "date": "2026-11-06",
-      "count": 0,
+      "count": 206037,
       "future": false
     },
     {
       "date": "2026-11-07",
-      "count": 0,
+      "count": 84312769,
       "future": false
     },
     {
       "date": "2026-11-08",
-      "count": 0,
+      "count": 83940976,
       "future": false
     },
     {
       "date": "2026-11-09",
-      "count": 0,
+      "count": 74687957,
       "future": false
     },
     {
       "date": "2026-11-10",
-      "count": 0,
+      "count": 10899980,
       "future": false
     },
     {
       "date": "2026-11-11",
-      "count": 0,
+      "count": 27781208,
       "future": false
     },
     {
@@ -1590,32 +1591,32 @@
     },
     {
       "date": "2026-11-13",
-      "count": 0,
+      "count": 19211904,
       "future": false
     },
     {
       "date": "2026-11-14",
-      "count": 0,
+      "count": 24205108,
       "future": false
     },
     {
       "date": "2026-11-15",
-      "count": 0,
+      "count": 51918907,
       "future": false
     },
     {
       "date": "2026-11-16",
-      "count": 0,
+      "count": 60722667,
       "future": false
     },
     {
       "date": "2026-11-17",
-      "count": 0,
+      "count": 78869535,
       "future": false
     },
     {
       "date": "2026-11-18",
-      "count": 0,
+      "count": 23793412,
       "future": false
     },
     {
@@ -1625,22 +1626,22 @@
     },
     {
       "date": "2026-11-20",
-      "count": 0,
+      "count": 64760,
       "future": false
     },
     {
       "date": "2026-11-21",
-      "count": 0,
+      "count": 18313762,
       "future": false
     },
     {
       "date": "2026-11-22",
-      "count": 0,
+      "count": 14213527,
       "future": false
     },
     {
       "date": "2026-11-23",
-      "count": 0,
+      "count": 60594300,
       "future": false
     },
     {
@@ -1660,27 +1661,27 @@
     },
     {
       "date": "2026-11-27",
-      "count": 0,
+      "count": 64110265,
       "future": false
     },
     {
       "date": "2026-11-28",
-      "count": 0,
+      "count": 1338898,
       "future": false
     },
     {
       "date": "2026-11-29",
-      "count": 0,
+      "count": 7231631,
       "future": false
     },
     {
       "date": "2026-11-30",
-      "count": 0,
+      "count": 54277742,
       "future": false
     },
     {
       "date": "2026-12-01",
-      "count": 0,
+      "count": 1064153,
       "future": false
     },
     {
@@ -1690,7 +1691,7 @@
     },
     {
       "date": "2026-12-03",
-      "count": 0,
+      "count": 1217702,
       "future": false
     },
     {
@@ -1705,12 +1706,12 @@
     },
     {
       "date": "2026-12-06",
-      "count": 0,
+      "count": 2355581,
       "future": false
     },
     {
       "date": "2026-12-07",
-      "count": 0,
+      "count": 6782269,
       "future": false
     },
     {
@@ -1730,7 +1731,7 @@
     },
     {
       "date": "2026-12-11",
-      "count": 0,
+      "count": 16453605,
       "future": false
     },
     {
@@ -1770,7 +1771,7 @@
     },
     {
       "date": "2026-12-19",
-      "count": 37452625,
+      "count": 46271306,
       "future": false
     },
     {

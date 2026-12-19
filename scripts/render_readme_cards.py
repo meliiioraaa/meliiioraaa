@@ -368,7 +368,7 @@ def heatmap(data):
         cells.append(
             f'<rect class="p" style="animation-delay:{delay:.2f}s" x="{gx + col * step}" y="{gy + row * step}" '
             f'width="{cell}" height="{cell}" rx="3" fill="{BLUE[level_for(c)]}">'
-            f'<title>{day["date"]}: {c:,} Codex tokens (UTC)</title></rect>'
+            f'<title>{day["date"]}: {c:,} Codex tokens (Europe/Istanbul)</title></rect>'
         )
     ncols = (len(days) + lead + 6) // 7
     right = gx + ncols * step - 3
@@ -393,7 +393,7 @@ def heatmap(data):
 <text x="{legend_x + len(BLUE) * 14 + 2}" y="{gy + 7 * step + 16}" font-family="{MONO}" font-size="11" fill="{MUTED}">more</text></g>
 """
     write("heatmap.svg", svg(W, h, body, ["serif", "serif-i", "mono"],
-                             'Daily Codex token usage from local history; darker squares mean less usage; dates in UTC'))
+                             'Daily Codex token usage from local history; darker squares mean less usage; dates in Europe/Istanbul'))
 
 
 def repo_stars():

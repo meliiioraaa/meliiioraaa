@@ -6,6 +6,7 @@ source = Path(os.environ.get('CODEX_HOME', str(Path.home()/'.codex')))
 totals = dict(input_tokens=0, cached_input_tokens=0, output_tokens=0, total_tokens=0)
 sessions = 0
 daily = {}
+tz = datetime.timezone(datetime.timedelta(hours=3))  # Europe/Istanbul, matches portfolio
 for f in (source/'sessions').rglob('*.jsonl'):
     latest = None
     previous = 0
@@ -19,7 +20,8 @@ for f in (source/'sessions').rglob('*.jsonl'):
                 current = usage.get('total_tokens', 0)
                 increment = max(0, current - previous)
                 previous = current
-                date = event.get('timestamp', '')[:10]
+                timestamp = event.get('timestamp', '')
+                date = datetime.datetime.fromisoformat(timestamp.replace('Z', '+00:00')).astimezone(tz).date().isoformat() if timestamp else ''
                 if date:
                     daily[date] = daily.get(date, 0) + increment
             if usage and (latest is None or usage.get('total_tokens',0) >= latest.get('total_tokens',0)):
@@ -28,7 +30,17 @@ for f in (source/'sessions').rglob('*.jsonl'):
         sessions += 1
         for key in totals: totals[key] += latest.get(key,0)
 data = dict(**totals, sessions=sessions, updated_at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), scope='Local Codex history on this computer')
-today = datetime.datetime.now(datetime.timezone.utc).date()
+# Retain the portfolio's saved daily history even after old session files disappear.
+for path in [root/'data/codex-history.json', root/'data/codex-usage.json']:
+    if path.exists():
+        saved = json.loads(path.read_text(encoding='utf-8'))
+        for day in saved.get('days', []):
+            date = day['date']
+            daily[date] = max(daily.get(date, 0), day.get('tokens', day.get('count', 0)))
+data['timeZone'] = 'Europe/Istanbul'
+data['scope'] = 'Saved portfolio history and local Codex sessions'
+data['total_tokens'] = sum(daily.values())
+today = datetime.datetime.now(tz).date()
 start = datetime.date(today.year, 1, 1)
 end = datetime.date(today.year + 1, 1, 1)
 data['year'] = today.year
