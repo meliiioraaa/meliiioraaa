@@ -34,15 +34,15 @@ REEL_VIEWS = "12.7M"
 BLOG_READERS = "27.5K"
 
 # ---- brand tokens -----------------------------------------------------------
-PAPER = "#111827"
-PAPER_DEEP = "#1e293b"
-INK = "#edf3ff"
-INK_SOFT = "#c0cde0"
-MUTED = "#8296b3"
-RULE = "#28364d"
-TECH = "#6aa8ff"
-STUDIO = "#89a8de"
-LEARN = "#a2c6ff"
+PAPER = "#ffffff"
+PAPER_DEEP = "#ebedf0"
+INK = "#1f2328"
+INK_SOFT = "#3d444d"
+MUTED = "#59636e"
+RULE = "#d1d9e0"
+TECH = "#0969da"
+STUDIO = "#59636e"
+LEARN = "#818b98"
 W = 880  # full card width, GitHub's README column at 100%
 
 SERIF = "'Instrument Serif', Georgia, serif"
@@ -174,7 +174,7 @@ def hero():
       keyTimes="0;.45;1" dur="7s" begin="1.6s" repeatCount="indefinite"/>
   </linearGradient>
 </defs>
-<rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
+<rect width="{W}" height="{h}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
 <g class="f" {d(0)}>
   <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{TECH}"/>
   <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">PRODUCT DESIGNER</text>
@@ -265,7 +265,7 @@ def activity(data):
         is_best = m is best
         bh = max(4, round(m["total"] / top * maxh))
         x = x0 + i * (bw + gap)
-        fill = TECH if is_best else ("#3b4e6b" if partial else INK)
+        fill = TECH if is_best else ("#d1d9e0" if partial else INK)
         label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
         bars.append(
             f'<rect class="g" style="animation-delay:{2.2 + i * 0.07:.2f}s" x="{x:.1f}" y="{base - bh}" '
@@ -284,7 +284,7 @@ def activity(data):
     total_days = len(data["days"])
     stats = [
         (f'{cs} <tspan font-style="italic">days</tspan>', streak_note),
-        (f'{data["active_days"]}<tspan fill="#8296b3"> / {total_days}</tspan>', "days with a commit"),
+        (f'{data["active_days"]}<tspan fill="#59636e"> / {total_days}</tspan>', "days with a commit"),
         (f'{data["best_day"]["count"]}', "on the busiest day"),
     ]
     side = []
@@ -298,7 +298,7 @@ def activity(data):
         if i < 2:
             side.append(f'<rect class="f" {d(2.6)} x="650" y="{y + 44}" width="190" height="1" fill="{RULE}"/>')
     body = f"""
-<rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
+<rect width="{W}" height="{h}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
 <text class="f" {d(1.9)} x="40" y="58" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">THE LAST 12 MONTHS ON GITHUB</text>
 <text class="r" {d(2.0)} x="38" y="114" font-family="{SERIF}" font-size="52" fill="{INK}">{data["total_contributions"]:,} <tspan font-style="italic">contributions</tspan></text>
 {''.join(bars)}
@@ -321,7 +321,7 @@ def repo_card(i, name, desc, lang, color, stars):
     delay = 4.6 + i * 0.12
     meta = f"{lang}  ·  ★ {stars}" if stars else f"{lang}  ·  live"
     body = f"""
-<rect width="{REPO_W}" height="{REPO_H}" rx="14" fill="{PAPER}"/>
+<rect width="{REPO_W}" height="{REPO_H}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
 <g class="r" {d(delay)}>
   <rect x="24" y="30" width="8" height="8" rx="2" fill="{color}"/>
   <text x="40" y="39" font-family="{SANS}" font-weight="600" font-size="18" fill="{INK}">{escape(name)}</text>
@@ -343,7 +343,7 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = [PAPER_DEEP, "#243b5a", "#305a86", "#4383b8", TECH, "#9bc7ff"]
+BLUE = [PAPER_DEEP, "#dbeafe", "#9ec5ff", "#54aeff", TECH, "#054da5"]
 
 
 def level_for(c):
@@ -383,7 +383,7 @@ def heatmap(data):
     )
     h = gy + 7 * step + 44
     body = f"""
-<rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
+<rect width="{W}" height="{h}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
 <text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="{TECH}">in blue</tspan></text>
 <text class="f" {d(0.8)} x="{right}" y="60" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">CODEX TOKENS / {data['year']}</text>
 {''.join(cells)}
@@ -412,7 +412,7 @@ def repo_stars():
 
 def codex_usage():
     usage = json.load(open(os.path.join(ROOT, "data", "codex-usage.json")))
-    body = f'<rect width="{W}" height="280" rx="14" fill="{PAPER}"/>'
+    body = f'<rect width="{W}" height="280" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>'
     body += f'<text x="38" y="48" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">CODEX / TOKEN USAGE</text>'
     body += f'<text class="r" {d(.2)} x="36" y="119" font-family="{SERIF}" font-size="56" fill="{TECH}">{usage["total_tokens"]:,} <tspan font-style="italic">tokens</tspan></text>'
     for i, (key, label) in enumerate([("input_tokens", "INPUT"), ("output_tokens", "OUTPUT"), ("cached_input_tokens", "CACHED INPUT")]):
