@@ -34,15 +34,15 @@ REEL_VIEWS = "12.7M"
 BLOG_READERS = "27.5K"
 
 # ---- brand tokens -----------------------------------------------------------
-PAPER = "#f3f3f1"
-PAPER_DEEP = "#e2e2de"
-INK = "#111111"
-INK_SOFT = "#3a3a3c"
-MUTED = "#6e6e73"
-RULE = "#dcdcd7"
-TECH = "#2f55ff"
-STUDIO = "#ef3b2d"
-LEARN = "#ffc81a"
+PAPER = "#f6f1eb"
+PAPER_DEEP = "#e9dfd9"
+INK = "#302830"
+INK_SOFT = "#574953"
+MUTED = "#897582"
+RULE = "#e1d5d9"
+TECH = "#8b4e76"
+STUDIO = "#b77b86"
+LEARN = "#cfa788"
 W = 880  # full card width, GitHub's README column at 100%
 
 SERIF = "'Instrument Serif', Georgia, serif"
@@ -265,7 +265,7 @@ def activity(data):
         is_best = m is best
         bh = max(4, round(m["total"] / top * maxh))
         x = x0 + i * (bw + gap)
-        fill = TECH if is_best else ("#c9c9c4" if partial else INK)
+        fill = TECH if is_best else ("#cdbfc5" if partial else INK)
         label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
         bars.append(
             f'<rect class="g" style="animation-delay:{2.2 + i * 0.07:.2f}s" x="{x:.1f}" y="{base - bh}" '
@@ -284,7 +284,7 @@ def activity(data):
     total_days = len(data["days"])
     stats = [
         (f'{cs} <tspan font-style="italic">days</tspan>', streak_note),
-        (f'{data["active_days"]}<tspan fill="#8e8e93"> / {total_days}</tspan>', "days with a commit"),
+        (f'{data["active_days"]}<tspan fill="#aa949f"> / {total_days}</tspan>', "days with a commit"),
         (f'{data["best_day"]["count"]}', "on the busiest day"),
     ]
     side = []
@@ -343,7 +343,7 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = [PAPER_DEEP, "#c8d3ff", "#94a8ff", "#6280ff", TECH, "#1a3be0"]
+BLUE = [PAPER_DEEP, "#e5d1df", "#d0aec7", "#b382a5", TECH, "#623753"]
 
 
 def level_for(c):
@@ -413,12 +413,6 @@ def repo_stars():
 if __name__ == "__main__":
     data = json.load(open(DATA))
     hero()
-    tile("build", "BUILD", TECH, "#ffffff", "01", "design",
-         "Interfaces, user flows and thoughtful digital experiences.", 3.1, 0)
-    tile("brand", "BUILD", STUDIO, "#ffffff", "02", "code",
-         "Full-stack education. Understanding how interfaces work inside.", 3.35, 1)
-    tile("learn", "LEARN", LEARN, INK, "03", "explore",
-         "Personal tools, interface experiments and continuous learning.", 3.6, 2)
     activity(data)
     stars = {}
     for i, (name, desc, lang, color) in enumerate(REPOS):
