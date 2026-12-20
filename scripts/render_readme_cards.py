@@ -175,12 +175,15 @@ def hero():
   </linearGradient>
 </defs>
 <rect width="{W}" height="{h}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
+<defs><clipPath id="winter-clip"><rect width="{W}" height="{h}" rx="14"/></clipPath></defs>
+<image x="0" y="0" width="{W}" height="{h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#winter-clip)" href="data:image/png;base64,{base64.b64encode(open(os.path.join(ROOT, 'assets', 'winter-header.png'), 'rb').read()).decode()}"/>
+
 <g class="f" {d(0)}>
   <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{TECH}"/>
   <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">PRODUCT DESIGNER</text>
 </g>
-<text class="r" {d(0.15)} x="44" y="190" font-family="{SANS}" font-weight="600" font-size="96" letter-spacing="-2.5" fill="{INK}">Sofia</text>
-<text class="r" {d(0.3)} x="44" y="290" font-family="{SANS}" font-weight="600" font-size="96" letter-spacing="-2.5" fill="url(#shine)">Kuzina</text>
+<text class="r" {d(0.15)} x="44" y="190" font-family="{SANS}" font-weight="600" font-size="84" letter-spacing="-2.5" fill="{INK}">Sofia</text>
+<text class="r" {d(0.3)} x="44" y="290" font-family="{SANS}" font-weight="600" font-size="84" letter-spacing="-2.5" fill="url(#shine)">Kuzina</text>
 <g class="r" {d(0.55)}>
   {text_lines(48, 338, ["I design interfaces and understand", "how they work in code."], 27, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
 </g>
@@ -188,7 +191,7 @@ def hero():
   <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">behance.net/meliora</text>
   <text class="nu" x="186" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
 </g>
-<image class="r" {d(.4)} x="486" y="32" width="365" height="365" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{base64.b64encode(open(os.path.join(ROOT, 'assets', 'sofia-mei-mei.png'), 'rb').read()).decode()}"/>
+
 
 """
     write("hero.svg", svg(W, h, body, ["serif", "serif-i", "sans", "mono"],
