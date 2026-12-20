@@ -58,6 +58,9 @@ FONT_FILES = {
 }
 
 BASE_CSS = """
+@keyframes twinkle{0%,100%{opacity:.08}50%{opacity:.65}}
+.bulb{animation:twinkle 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -151,7 +154,7 @@ def text_lines(x, y, lines, lh, attrs):
 
 # ---- 1 · hero -----------------------------------------------------------------
 def hero():
-    h = 420
+    h = 350
     src = open(PORTRAIT).read()
     rows = re.findall(r'<text xml:space="preserve"[^>]*\by="([\d.]+)"[^>]*>(.*?)</text>', src, re.S)
     n = len(rows)
@@ -176,20 +179,21 @@ def hero():
 </defs>
 <rect width="{W}" height="{h}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
 <defs><clipPath id="winter-clip"><rect width="{W}" height="{h}" rx="14"/></clipPath></defs>
-<image x="0" y="0" width="{W}" height="{h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#winter-clip)" href="data:image/png;base64,{base64.b64encode(open(os.path.join(ROOT, 'assets', 'winter-header.png'), 'rb').read()).decode()}"/>
+<image x="0" y="0" width="{W}" height="{h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#winter-clip)" href="data:image/png;base64,{base64.b64encode(open(os.path.join(ROOT, 'assets', 'winter-header-v2.png'), 'rb').read()).decode()}"/>
 
+<path d="M 8 12 Q 220 50 440 15 Q 660 50 872 12" fill="none" stroke="#51635e" stroke-width="1.7"/><g><path d="M20 15.3v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="20" cy="25.3" rx="4" ry="6" fill="#f56b38"/><circle class="bulb" style="animation-delay:0.0s" cx="20" cy="25.3" r="10" fill="#f56b38" opacity=".15"/></g><g><path d="M60 21.0v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="60" cy="31.0" rx="4" ry="6" fill="#ffc85a"/><circle class="bulb" style="animation-delay:0.45s" cx="60" cy="31.0" r="10" fill="#ffc85a" opacity=".15"/></g><g><path d="M100 25.5v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="100" cy="35.5" rx="4" ry="6" fill="#e96170"/><circle class="bulb" style="animation-delay:0.9s" cx="100" cy="35.5" r="10" fill="#e96170" opacity=".15"/></g><g><path d="M140 28.8v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="140" cy="38.8" rx="4" ry="6" fill="#6baea4"/><circle class="bulb" style="animation-delay:1.35s" cx="140" cy="38.8" r="10" fill="#6baea4" opacity=".15"/></g><g><path d="M180 30.9v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="180" cy="40.9" rx="4" ry="6" fill="#f56b38"/><circle class="bulb" style="animation-delay:0.0s" cx="180" cy="40.9" r="10" fill="#f56b38" opacity=".15"/></g><g><path d="M220 31.8v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="220" cy="41.8" rx="4" ry="6" fill="#ffc85a"/><circle class="bulb" style="animation-delay:0.45s" cx="220" cy="41.8" r="10" fill="#ffc85a" opacity=".15"/></g><g><path d="M260 31.4v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="260" cy="41.4" rx="4" ry="6" fill="#e96170"/><circle class="bulb" style="animation-delay:0.9s" cx="260" cy="41.4" r="10" fill="#e96170" opacity=".15"/></g><g><path d="M300 29.9v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="300" cy="39.9" rx="4" ry="6" fill="#6baea4"/><circle class="bulb" style="animation-delay:1.35s" cx="300" cy="39.9" r="10" fill="#6baea4" opacity=".15"/></g><g><path d="M340 27.1v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="340" cy="37.1" rx="4" ry="6" fill="#f56b38"/><circle class="bulb" style="animation-delay:0.0s" cx="340" cy="37.1" r="10" fill="#f56b38" opacity=".15"/></g><g><path d="M380 23.2v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="380" cy="33.2" rx="4" ry="6" fill="#ffc85a"/><circle class="bulb" style="animation-delay:0.45s" cx="380" cy="33.2" r="10" fill="#ffc85a" opacity=".15"/></g><g><path d="M420 18.0v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="420" cy="28.0" rx="4" ry="6" fill="#e96170"/><circle class="bulb" style="animation-delay:0.9s" cx="420" cy="28.0" r="10" fill="#e96170" opacity=".15"/></g><g><path d="M460 18.0v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="460" cy="28.0" rx="4" ry="6" fill="#6baea4"/><circle class="bulb" style="animation-delay:1.35s" cx="460" cy="28.0" r="10" fill="#6baea4" opacity=".15"/></g><g><path d="M500 23.2v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="500" cy="33.2" rx="4" ry="6" fill="#f56b38"/><circle class="bulb" style="animation-delay:0.0s" cx="500" cy="33.2" r="10" fill="#f56b38" opacity=".15"/></g><g><path d="M540 27.1v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="540" cy="37.1" rx="4" ry="6" fill="#ffc85a"/><circle class="bulb" style="animation-delay:0.45s" cx="540" cy="37.1" r="10" fill="#ffc85a" opacity=".15"/></g><g><path d="M580 29.9v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="580" cy="39.9" rx="4" ry="6" fill="#e96170"/><circle class="bulb" style="animation-delay:0.9s" cx="580" cy="39.9" r="10" fill="#e96170" opacity=".15"/></g><g><path d="M620 31.4v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="620" cy="41.4" rx="4" ry="6" fill="#6baea4"/><circle class="bulb" style="animation-delay:1.35s" cx="620" cy="41.4" r="10" fill="#6baea4" opacity=".15"/></g><g><path d="M660 31.8v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="660" cy="41.8" rx="4" ry="6" fill="#f56b38"/><circle class="bulb" style="animation-delay:0.0s" cx="660" cy="41.8" r="10" fill="#f56b38" opacity=".15"/></g><g><path d="M700 30.9v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="700" cy="40.9" rx="4" ry="6" fill="#ffc85a"/><circle class="bulb" style="animation-delay:0.45s" cx="700" cy="40.9" r="10" fill="#ffc85a" opacity=".15"/></g><g><path d="M740 28.8v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="740" cy="38.8" rx="4" ry="6" fill="#e96170"/><circle class="bulb" style="animation-delay:0.9s" cx="740" cy="38.8" r="10" fill="#e96170" opacity=".15"/></g><g><path d="M780 25.5v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="780" cy="35.5" rx="4" ry="6" fill="#6baea4"/><circle class="bulb" style="animation-delay:1.35s" cx="780" cy="35.5" r="10" fill="#6baea4" opacity=".15"/></g><g><path d="M820 21.0v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="820" cy="31.0" rx="4" ry="6" fill="#f56b38"/><circle class="bulb" style="animation-delay:0.0s" cx="820" cy="31.0" r="10" fill="#f56b38" opacity=".15"/></g><g><path d="M860 15.3v6" stroke="#51635e" stroke-width="1.4"/><ellipse cx="860" cy="25.3" rx="4" ry="6" fill="#ffc85a"/><circle class="bulb" style="animation-delay:0.45s" cx="860" cy="25.3" r="10" fill="#ffc85a" opacity=".15"/></g>
 <g class="f" {d(0)}>
-  <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{TECH}"/>
-  <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">PRODUCT DESIGNER</text>
+  <rect class="live" x="48" y="66" width="8" height="8" rx="2" fill="{TECH}"/>
+  <text x="66" y="74" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">PRODUCT DESIGNER</text>
 </g>
-<text class="r" {d(0.15)} x="44" y="190" font-family="{SERIF}" font-size="84" letter-spacing="-2.5" fill="{INK}">Sofia</text>
-<text class="r" {d(0.3)} x="44" y="290" font-family="{SERIF}" font-size="84" letter-spacing="-2.5" fill="url(#shine)">Kuzina</text>
+<text class="r" {d(0.15)} x="44" y="155" font-family="{SERIF}" font-size="74" letter-spacing="-2.5" fill="{INK}">Sofia</text>
+<text class="r" {d(0.3)} x="44" y="229" font-family="{SERIF}" font-size="74" letter-spacing="-2.5" fill="url(#shine)">Kuzina</text>
 <g class="r" {d(0.55)}>
-  {text_lines(48, 338, ["I design interfaces and understand", "how they work in code."], 27, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
+  {text_lines(48, 272, ["I design interfaces and understand", "how they work in code."], 23, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
 </g>
 <g class="f" {d(0.8)}>
-  <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">behance.net/meliora</text>
-  <text class="nu" x="186" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
+  <text x="48" y="328" font-family="{MONO}" font-size="13" fill="{INK}">behance.net/meliora</text>
+  <text class="nu" x="186" y="328" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
 </g>
 
 
