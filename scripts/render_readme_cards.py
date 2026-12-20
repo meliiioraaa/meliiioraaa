@@ -36,11 +36,11 @@ BLOG_READERS = "27.5K"
 # ---- brand tokens -----------------------------------------------------------
 PAPER = "#ffffff"
 PAPER_DEEP = "#eef0f2"
-INK = "#24292f"
-INK_SOFT = "#424a53"
-MUTED = "#69717b"
+INK = "#a52835"
+INK_SOFT = "#345979"
+MUTED = "#52789c"
 RULE = "#d8dee4"
-TECH = "#f56b38"
+TECH = "#b92e3b"
 STUDIO = "#79716b"
 LEARN = "#9b8b80"
 W = 880  # full card width, GitHub's README column at 100%
@@ -179,7 +179,7 @@ def hero():
 </defs>
 <rect width="{W}" height="{h}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
 <defs><clipPath id="winter-clip"><rect width="{W}" height="{h}" rx="14"/></clipPath></defs>
-<image x="0" y="0" width="{W}" height="{h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#winter-clip)" href="data:image/png;base64,{base64.b64encode(open(os.path.join(ROOT, 'assets', 'winter-header-v2.png'), 'rb').read()).decode()}"/>
+<image x="0" y="0" width="{W}" height="{h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#winter-clip)" href="data:image/png;base64,{base64.b64encode(open(os.path.join(ROOT, 'assets', 'postcard-header.png'), 'rb').read()).decode()}"/>
 
 <defs><filter id="light-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M0 3 Q55 15 110 3 Q165 15 220 3 Q275 15 330 3 Q385 15 440 3 Q495 15 550 3 Q605 15 660 3 Q715 15 770 3 Q825 15 880 3" fill="none" stroke="#a9b2bf" stroke-width=".8"/><g transform="translate(8 4.62) rotate(-22)"><ellipse class="bulb" style="animation-delay:0.0s" cx="0" cy="3" rx="6" ry="8" fill="#b5d65b" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b5d65b"/></g><g transform="translate(47 8.87) rotate(22)"><ellipse class="bulb" style="animation-delay:0.43s" cx="0" cy="3" rx="6" ry="8" fill="#b875a5" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b875a5"/></g><g transform="translate(86 7.09) rotate(-22)"><ellipse class="bulb" style="animation-delay:0.86s" cx="0" cy="3" rx="6" ry="8" fill="#7459ed" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#7459ed"/></g><g transform="translate(125 5.83) rotate(22)"><ellipse class="bulb" style="animation-delay:1.29s" cx="0" cy="3" rx="6" ry="8" fill="#70b8b2" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#70b8b2"/></g><g transform="translate(164 9.00) rotate(-22)"><ellipse class="bulb" style="animation-delay:1.72s" cx="0" cy="3" rx="6" ry="8" fill="#42b3b0" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#42b3b0"/></g><g transform="translate(203 6.14) rotate(22)"><ellipse class="bulb" style="animation-delay:0.0s" cx="0" cy="3" rx="6" ry="8" fill="#b5d65b" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b5d65b"/></g><g transform="translate(242 6.84) rotate(-22)"><ellipse class="bulb" style="animation-delay:0.43s" cx="0" cy="3" rx="6" ry="8" fill="#b875a5" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b875a5"/></g><g transform="translate(281 8.93) rotate(22)"><ellipse class="bulb" style="animation-delay:0.86s" cx="0" cy="3" rx="6" ry="8" fill="#7459ed" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#7459ed"/></g><g transform="translate(320 4.98) rotate(-22)"><ellipse class="bulb" style="animation-delay:1.29s" cx="0" cy="3" rx="6" ry="8" fill="#70b8b2" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#70b8b2"/></g><g transform="translate(359 7.66) rotate(22)"><ellipse class="bulb" style="animation-delay:1.72s" cx="0" cy="3" rx="6" ry="8" fill="#42b3b0" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#42b3b0"/></g><g transform="translate(398 8.66) rotate(-22)"><ellipse class="bulb" style="animation-delay:0.0s" cx="0" cy="3" rx="6" ry="8" fill="#b5d65b" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b5d65b"/></g><g transform="translate(437 3.64) rotate(22)"><ellipse class="bulb" style="animation-delay:0.43s" cx="0" cy="3" rx="6" ry="8" fill="#b875a5" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b875a5"/></g><g transform="translate(476 8.28) rotate(-22)"><ellipse class="bulb" style="animation-delay:0.86s" cx="0" cy="3" rx="6" ry="8" fill="#7459ed" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#7459ed"/></g><g transform="translate(515 8.21) rotate(22)"><ellipse class="bulb" style="animation-delay:1.29s" cx="0" cy="3" rx="6" ry="8" fill="#70b8b2" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#70b8b2"/></g><g transform="translate(554 3.84) rotate(-22)"><ellipse class="bulb" style="animation-delay:1.72s" cx="0" cy="3" rx="6" ry="8" fill="#42b3b0" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#42b3b0"/></g><g transform="translate(593 8.71) rotate(22)"><ellipse class="bulb" style="animation-delay:0.0s" cx="0" cy="3" rx="6" ry="8" fill="#b5d65b" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b5d65b"/></g><g transform="translate(632 7.55) rotate(-22)"><ellipse class="bulb" style="animation-delay:0.43s" cx="0" cy="3" rx="6" ry="8" fill="#b875a5" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b875a5"/></g><g transform="translate(671 5.16) rotate(22)"><ellipse class="bulb" style="animation-delay:0.86s" cx="0" cy="3" rx="6" ry="8" fill="#7459ed" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#7459ed"/></g><g transform="translate(710 8.95) rotate(-22)"><ellipse class="bulb" style="animation-delay:1.29s" cx="0" cy="3" rx="6" ry="8" fill="#70b8b2" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#70b8b2"/></g><g transform="translate(749 6.71) rotate(22)"><ellipse class="bulb" style="animation-delay:1.72s" cx="0" cy="3" rx="6" ry="8" fill="#42b3b0" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#42b3b0"/></g><g transform="translate(788 6.28) rotate(-22)"><ellipse class="bulb" style="animation-delay:0.0s" cx="0" cy="3" rx="6" ry="8" fill="#b5d65b" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b5d65b"/></g><g transform="translate(827 8.99) rotate(22)"><ellipse class="bulb" style="animation-delay:0.43s" cx="0" cy="3" rx="6" ry="8" fill="#b875a5" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#b875a5"/></g><g transform="translate(866 5.67) rotate(-22)"><ellipse class="bulb" style="animation-delay:0.86s" cx="0" cy="3" rx="6" ry="8" fill="#7459ed" filter="url(#light-glow)"/><ellipse cx="0" cy="3" rx="2.8" ry="4" fill="#7459ed"/></g>
 <g class="f" {d(0)}>
@@ -349,7 +349,7 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = ["#e8eef5", "#d2e3f5", "#accbec", "#7da9db", "#5084c3", "#3565a0"]
+BLUE = ["#e4f0ff", "#c2e0ff", "#8ac7fa", "#54a7ef", "#2c86dc", "#1467bf"]
 
 
 def level_for(c):
@@ -389,10 +389,10 @@ def heatmap(data):
     )
     h = gy + 7 * step + 44
     body = f"""
-<defs><linearGradient id="snow-paper" x2="0" y2="1"><stop stop-color="#f3f7fd"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-<rect width="{W}" height="{h}" rx="14" fill="url(#snow-paper)" stroke="#d5e0ed" stroke-width="1"/>
+<defs><linearGradient id="snow-paper" x2="0" y2="1"><stop stop-color="#cce3ff"/><stop offset="1" stop-color="#edf7ff"/></linearGradient></defs>
+<rect width="{W}" height="{h}" rx="14" fill="url(#snow-paper)" stroke="#a8cced" stroke-width="1"/>
 <g fill="#ffffff" opacity=".9"><circle cx="510" cy="26" r="3"/><circle cx="554" cy="50" r="2"/><circle cx="606" cy="19" r="2.5"/><circle cx="656" cy="37" r="2"/><circle cx="712" cy="21" r="3"/><circle cx="799" cy="32" r="2"/></g>
-<text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="#c94f54">with Codex</tspan></text>
+<text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="#a52835">with Codex</tspan></text>
 <text class="f" {d(0.8)} x="{right}" y="60" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">CODEX TOKENS / {data['year']}</text>
 {''.join(cells)}
 <g class="f" {d(2.4)}>{labels}
