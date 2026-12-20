@@ -182,8 +182,8 @@ def hero():
   <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{TECH}"/>
   <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">PRODUCT DESIGNER</text>
 </g>
-<text class="r" {d(0.15)} x="44" y="190" font-family="{SANS}" font-weight="600" font-size="84" letter-spacing="-2.5" fill="{INK}">Sofia</text>
-<text class="r" {d(0.3)} x="44" y="290" font-family="{SANS}" font-weight="600" font-size="84" letter-spacing="-2.5" fill="url(#shine)">Kuzina</text>
+<text class="r" {d(0.15)} x="44" y="190" font-family="{SERIF}" font-size="84" letter-spacing="-2.5" fill="{INK}">Sofia</text>
+<text class="r" {d(0.3)} x="44" y="290" font-family="{SERIF}" font-size="84" letter-spacing="-2.5" fill="url(#shine)">Kuzina</text>
 <g class="r" {d(0.55)}>
   {text_lines(48, 338, ["I design interfaces and understand", "how they work in code."], 27, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
 </g>
