@@ -349,7 +349,7 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = [PAPER_DEEP, "#ffe5d6", "#ffbd99", "#ff955f", TECH, "#e84d36"]
+BLUE = ["#e8eef5", "#d2e3f5", "#accbec", "#7da9db", "#5084c3", "#3565a0"]
 
 
 def level_for(c):
@@ -389,8 +389,10 @@ def heatmap(data):
     )
     h = gy + 7 * step + 44
     body = f"""
-<rect width="{W}" height="{h}" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>
-<text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="{TECH}">with Codex</tspan></text>
+<defs><linearGradient id="snow-paper" x2="0" y2="1"><stop stop-color="#f3f7fd"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect width="{W}" height="{h}" rx="14" fill="url(#snow-paper)" stroke="#d5e0ed" stroke-width="1"/>
+<g fill="#ffffff" opacity=".9"><circle cx="510" cy="26" r="3"/><circle cx="554" cy="50" r="2"/><circle cx="606" cy="19" r="2.5"/><circle cx="656" cy="37" r="2"/><circle cx="712" cy="21" r="3"/><circle cx="799" cy="32" r="2"/></g>
+<text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="#c94f54">with Codex</tspan></text>
 <text class="f" {d(0.8)} x="{right}" y="60" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">CODEX TOKENS / {data['year']}</text>
 {''.join(cells)}
 <g class="f" {d(2.4)}>{labels}
