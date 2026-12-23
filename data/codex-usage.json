@@ -1,10 +1,10 @@
 {
-  "input_tokens": 346932151,
-  "cached_input_tokens": 339980748,
-  "output_tokens": 395083,
-  "total_tokens": 2313048938,
-  "sessions": 38,
-  "updated_at": "2026-12-22 17:44 UTC",
+  "input_tokens": 364028787,
+  "cached_input_tokens": 356086028,
+  "output_tokens": 443520,
+  "total_tokens": 2330194011,
+  "sessions": 45,
+  "updated_at": "2026-12-23 17:16 UTC",
   "scope": "Saved portfolio history and local Codex sessions",
   "timeZone": "Europe/Istanbul",
   "year": 2026,
@@ -1786,13 +1786,13 @@
     },
     {
       "date": "2026-12-22",
-      "count": 1877079,
+      "count": 3666218,
       "future": false
     },
     {
       "date": "2026-12-23",
-      "count": 0,
-      "future": true
+      "count": 15355934,
+      "future": false
     },
     {
       "date": "2026-12-24",
