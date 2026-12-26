@@ -433,7 +433,9 @@ def codex_usage():
 
 # Restrained profile system inspired by Linear's hierarchy and alignment principles.
 def panel(height, body, title):
+    display_font = base64.b64encode(open(os.path.join(FONTS, "BungeeShade-Regular.ttf"), "rb").read()).decode()
     css = font_face(["sans", "sans-b", "mono", "serif", "serif-i"]) + "@keyframes enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.enter{animation:enter .35s ease-out both}@media(prefers-reduced-motion:reduce){.enter{animation:none}}"
+    css += f"@font-face{{font-family:'Bungee Shade';src:url(data:font/ttf;base64,{display_font}) format('truetype');font-weight:400}}"
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{height+12}" viewBox="0 0 880 {height+12}" role="img" aria-label="{escape(title)}"><title>{escape(title)}</title><style>{css}</style><rect x=".5" y=".5" width="879" height="{height-1}" rx="12" fill="#fafafa" stroke="#e6e6e9"/>{body}</svg>'
 
 def hero():
@@ -443,9 +445,10 @@ def hero():
 <g class="enter" font-family="{SANS}">
 <circle cx="36" cy="40" r="3" fill="#ff864d"/>
 <text x="48" y="44" font-size="12" fill="#71717a">Product designer · Full-stack background</text>
-<text x="30" y="124" font-family="{SERIF}" font-style="italic" font-size="72" letter-spacing="-1.8" fill="#3157db">Sofia Kuzina<tspan font-family="{SANS}" font-style="normal" font-size="30" fill="#ff864d"> ✳</tspan></text>
-<text x="34" y="162" font-size="17" fill="#606069">Thoughtful interfaces. Built with understanding.</text>
-<text x="34" y="190" font-size="14" fill="#71717a">Product design, personal tools and UI experiments.</text>
+<text x="30" y="104" font-family="'Bungee Shade'" font-size="49" fill="#3157db">SOFIA</text>
+<text x="30" y="155" font-family="'Bungee Shade'" font-size="49" fill="#f0643b">KUZINA</text>
+<text x="34" y="186" font-size="15" fill="#606069">Thoughtful interfaces. Built with understanding.</text>
+<text x="34" y="207" font-size="12" fill="#71717a">Product design, personal tools and UI experiments.</text>
 <path d="M34 218H556" stroke="#e6e6e9"/>
 <text x="34" y="253" font-size="13" fill="#3157db">sofiakuzina.com ↗</text>
 <text x="556" y="253" font-size="11" text-anchor="end" fill="#8a8a94">Sofia + Mei Mei</text></g>'''
