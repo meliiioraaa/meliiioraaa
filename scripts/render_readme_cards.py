@@ -430,8 +430,46 @@ def codex_usage():
     write("codex-usage.svg", svg(W, 280, body, ["serif", "serif-i", "mono"], "Codex token usage from local session history"))
 
 
+
+# Restrained profile system inspired by Linear's hierarchy and alignment principles.
+def panel(height, body, title):
+    css = font_face(["sans", "sans-b", "mono"]) + "@keyframes enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.enter{animation:enter .35s ease-out both}@media(prefers-reduced-motion:reduce){.enter{animation:none}}"
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{height+12}" viewBox="0 0 880 {height+12}" role="img" aria-label="{escape(title)}"><title>{escape(title)}</title><style>{css}</style><rect x=".5" y=".5" width="879" height="{height-1}" rx="12" fill="#fafafa" stroke="#e6e6e9"/>{body}</svg>'
+
+def hero():
+    image = base64.b64encode(open(os.path.join(ROOT,"assets","linear-portrait.png"),"rb").read()).decode()
+    body = f'''<defs><clipPath id="portrait"><rect x="600" y="24" width="248" height="248" rx="10"/></clipPath></defs>
+<image x="600" y="24" width="248" height="248" href="data:image/png;base64,{image}" clip-path="url(#portrait)"/>
+<g class="enter" font-family="{SANS}">
+<circle cx="36" cy="40" r="3" fill="#6e6ade"/>
+<text x="48" y="44" font-size="12" fill="#71717a">Product designer · Full-stack background</text>
+<text x="32" y="119" font-size="48" font-weight="600" letter-spacing="-1.8" fill="#202024">Sofia Kuzina</text>
+<text x="34" y="162" font-size="17" fill="#606069">Thoughtful interfaces. Built with understanding.</text>
+<text x="34" y="190" font-size="14" fill="#71717a">Product design, personal tools and UI experiments.</text>
+<path d="M34 218H556" stroke="#e6e6e9"/>
+<text x="34" y="253" font-size="13" fill="#6862c5">sofiakuzina.com ↗</text>
+<text x="556" y="253" font-size="11" text-anchor="end" fill="#8a8a94">Sofia + Mei Mei</text></g>'''
+    write("hero.svg",panel(296,body,"Sofia Kuzina — Product designer"))
+
+def heatmap(data):
+    days=data["days"]; first=datetime.date.fromisoformat(days[0]["date"]); lead=(first.weekday()+1)%7
+    palette=["#ececf0","#dedcf7","#bcb8ed","#9992df","#7770cd","#5d56b8"]
+    peak=max(1,max(day["count"] for day in days)); cells=[]; months=[]; seen=set()
+    for i,day in enumerate(days):
+        col,row=divmod(i+lead,7); x=42+col*15; y=83+row*15
+        count=day["count"]; level=0 if not count else min(5,1+int(4*(count/peak)**.5))
+        cells.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="2" fill="{palette[level]}"><title>{day["date"]}: {count:,} Codex tokens · UTC+3</title></rect>')
+        dt=datetime.date.fromisoformat(day["date"])
+        if dt.month not in seen:
+            seen.add(dt.month); months.append(f'<text x="{x}" y="66">{dt.strftime("%b")}</text>')
+    body=f'<g font-family="{SANS}"><text x="32" y="33" font-size="15" font-weight="600" fill="#27272c">Codex activity</text><text x="848" y="33" text-anchor="end" font-size="12" fill="#85858f">{data["year"]} / Token usage</text><g font-size="10" fill="#85858f">'+''.join(months)+'</g>'+''.join(cells)
+    body+='<path d="M32 204H848" stroke="#e6e6e9"/>'
+    body+='<text x="32" y="230" font-size="11" fill="#85858f">Daily usage · Local history · Updated automatically</text>'
+    body+='<text x="718" y="230" font-size="10" fill="#85858f">Less</text>'
+    for i,color in enumerate(palette): body+=f'<rect x="{745+i*12}" y="221" width="9" height="9" rx="2" fill="{color}"/>'
+    body+='<text x="848" y="230" text-anchor="end" font-size="10" fill="#85858f">More</text></g>'
+    write("heatmap.svg",panel(248,body,"Daily Codex token usage"))
+
 if __name__ == "__main__":
-    data = json.load(open(DATA))
     hero()
-    activity(data)
-    heatmap(json.load(open(os.path.join(ROOT, "data", "codex-usage.json"))))
+    heatmap(json.load(open(os.path.join(ROOT,"data","codex-usage.json"))))
