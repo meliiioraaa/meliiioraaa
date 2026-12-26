@@ -433,7 +433,7 @@ def codex_usage():
 
 # Restrained profile system inspired by Linear's hierarchy and alignment principles.
 def panel(height, body, title):
-    css = font_face(["sans", "sans-b", "mono"]) + "@keyframes enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.enter{animation:enter .35s ease-out both}@media(prefers-reduced-motion:reduce){.enter{animation:none}}"
+    css = font_face(["sans", "sans-b", "mono", "serif", "serif-i"]) + "@keyframes enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.enter{animation:enter .35s ease-out both}@media(prefers-reduced-motion:reduce){.enter{animation:none}}"
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{height+12}" viewBox="0 0 880 {height+12}" role="img" aria-label="{escape(title)}"><title>{escape(title)}</title><style>{css}</style><rect x=".5" y=".5" width="879" height="{height-1}" rx="12" fill="#fafafa" stroke="#e6e6e9"/>{body}</svg>'
 
 def hero():
@@ -441,19 +441,19 @@ def hero():
     body = f'''<defs><clipPath id="portrait"><rect x="600" y="24" width="248" height="248" rx="10"/></clipPath></defs>
 <image x="600" y="24" width="248" height="248" href="data:image/png;base64,{image}" clip-path="url(#portrait)"/>
 <g class="enter" font-family="{SANS}">
-<circle cx="36" cy="40" r="3" fill="#6e6ade"/>
+<circle cx="36" cy="40" r="3" fill="#ff864d"/>
 <text x="48" y="44" font-size="12" fill="#71717a">Product designer · Full-stack background</text>
-<text x="32" y="119" font-size="48" font-weight="600" letter-spacing="-1.8" fill="#202024">Sofia Kuzina</text>
+<text x="30" y="124" font-family="{SERIF}" font-style="italic" font-size="72" letter-spacing="-1.8" fill="#3157db">Sofia Kuzina<tspan font-family="{SANS}" font-style="normal" font-size="30" fill="#ff864d"> ✳</tspan></text>
 <text x="34" y="162" font-size="17" fill="#606069">Thoughtful interfaces. Built with understanding.</text>
 <text x="34" y="190" font-size="14" fill="#71717a">Product design, personal tools and UI experiments.</text>
 <path d="M34 218H556" stroke="#e6e6e9"/>
-<text x="34" y="253" font-size="13" fill="#6862c5">sofiakuzina.com ↗</text>
+<text x="34" y="253" font-size="13" fill="#3157db">sofiakuzina.com ↗</text>
 <text x="556" y="253" font-size="11" text-anchor="end" fill="#8a8a94">Sofia + Mei Mei</text></g>'''
     write("hero.svg",panel(296,body,"Sofia Kuzina — Product designer"))
 
 def heatmap(data):
     days=data["days"]; first=datetime.date.fromisoformat(days[0]["date"]); lead=(first.weekday()+1)%7
-    palette=["#ececf0","#dedcf7","#bcb8ed","#9992df","#7770cd","#5d56b8"]
+    palette=["#e9edf7","#d4e0ff","#a8bfff","#7a98f4","#5477e7","#3157db"]
     peak=max(1,max(day["count"] for day in days)); cells=[]; months=[]; seen=set()
     for i,day in enumerate(days):
         col,row=divmod(i+lead,7); x=42+col*15; y=83+row*15
